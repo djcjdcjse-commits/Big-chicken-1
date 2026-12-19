@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIG CHICKEN | الطلب الإلكتروني</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--red:#78a91f;--ink:#243018;--muted:#68745e;--cream:#f7faef;--line:#e2e9d5;--green:#4d7c0f;--kiwi:#a6ce39;--kiwi-dark:#527b18}
+*{box-sizing:border-box}body{margin:0;background:#f5f8ed;color:var(--ink);font-family:Tahoma,Arial,sans-serif}header{background:#26351d;color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}.brand{font-weight:900;font-size:24px;letter-spacing:1px}.brand b{color:#b7df4b}nav{display:flex;gap:7px;flex-wrap:wrap}button{border:0;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer;font:inherit}button:disabled{opacity:.5;cursor:not-allowed}nav button{background:#3b4d2d;color:white}nav button.active,.primary{background:var(--red);color:white;box-shadow:0 3px 10px #78a91f33}.secondary{background:#edf2e4;color:#2d3b22}.danger{background:#fff0ed;color:#b4232c}main{max-width:1120px;margin:22px auto;padding:0 15px}.hero{background:linear-gradient(115deg,#26351d,#557d22);color:white;border-radius:20px;padding:26px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:15px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}.hero p{color:#edf5df;margin:0}.hero-mark{font-size:50px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 7px 24px #526b2510}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}.item{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 6px 18px #526b2510;transition:transform .18s ease,box-shadow .18s ease}.item:active{transform:scale(.99)}.foodpic{height:120px;background:linear-gradient(135deg,#e5efc8,#f4f7e9);display:grid;place-items:center;font-size:45px}.foodpic img{width:100%;height:100%;object-fit:cover}.itembody{padding:13px}.item h3{margin:0 0 7px}.desc,.muted{color:var(--muted);font-size:13px;line-height:1.6}.price{font-weight:900;color:#638e19;margin:10px 0}.itemfoot,.sectionhead,.orderhead,.actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{position:sticky;top:60px;z-index:4;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:10px 0 12px;margin:0 0 8px;background:#f5f8ed;scrollbar-width:none;-webkit-overflow-scrolling:touch}.toolbar::-webkit-scrollbar{display:none}.toolbar button{flex:0 0 auto;background:white;border:1px solid var(--line);white-space:nowrap;color:#435536}.toolbar button.active{background:#e7f2c9;color:#38551b;border-color:#a8c96a;box-shadow:inset 0 0 0 2px #c9dfa0,0 2px 8px #6b8d3022;position:relative}.toolbar button.active::after{content:"";position:absolute;left:18%;right:18%;bottom:3px;height:3px;border-radius:5px;background:#8fb83c}.cartbar{position:sticky;bottom:10px;margin:18px auto 0;max-width:540px;background:#26351d;color:white;padding:12px 14px;border-radius:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 8px 30px #0003}.rowline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #eee}.cart-line-info{min-width:0;flex:1}.cart-controls{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}.cart-controls button{min-width:34px;height:34px;padding:4px 10px;border-radius:9px;background:#edf4df;color:#38551b;font-weight:900}.cart-controls .remove-item{background:#fff0ed;color:#b4232c;font-size:12px;min-width:auto}.cart-line-price{font-weight:800;white-space:nowrap;color:#638e19}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}input,select,textarea{width:100%;padding:12px;border:1px solid #dce5ce;border-radius:11px;font:inherit;background:#fff;transition:border-color .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{outline:none;border-color:#8dbb32;box-shadow:0 0 0 3px #a6ce392b}label{font-size:13px;font-weight:bold;display:block;margin:10px 0 6px}.sectionhead h2{margin:0}.address,.order{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}.status{font-size:12px;background:#f0f5e4;color:#527b18;padding:6px 10px;border-radius:30px;font-weight:bold}.status.done{background:#e7f7ed;color:var(--green)}.empty{text-align:center;color:#777;padding:28px}.notice{padding:12px;border-radius:10px;background:#f3f7e8;color:#4d681d;font-size:13px;margin:10px 0}.success{background:#edf7df;color:#416b12}.phonebox{direction:ltr;text-align:left}.small{font-size:12px;color:#777}footer{text-align:center;color:#78846b;padding:25px;font-size:12px}@media(max-width:600px){header{padding:13px 4%;flex-wrap:wrap}.brand{font-size:21px}.toolbar{top:50px;margin-left:-15px;margin-right:-15px;padding-left:15px;padding-right:15px}nav{width:100%}nav button{flex:1;padding:9px 5px}.hero{padding:20px}.hero-mark{font-size:38px}.formgrid{grid-template-columns:1fr}.cartbar{bottom:5px}}
+
+#cashierShell{position:fixed;inset:0;z-index:1000;background:#f6f6f6;display:none;overflow:auto}
+#cashierShell.open{display:block}#cashierFrame{width:100%;height:100%;border:0;background:#f6f6f6}
+#cashierExit{position:fixed;top:10px;left:10px;z-index:1001;background:#fff;color:#171717;border:1px solid #ddd;box-shadow:0 2px 12px #0002}
+
+#customerServiceWhatsApp{position:static;display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:999px;background:#3b4d2d;color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #a6ce39;white-space:nowrap;flex:0 0 auto}
+#customerServiceWhatsApp:focus-visible{outline:3px solid #a6ce39;outline-offset:3px}
+@media(max-width:600px){header{flex-wrap:nowrap;justify-content:space-between}#customerServiceWhatsApp{padding:8px 10px;font-size:12px}.brand{font-size:20px}}
+
+/* Mobile overflow guard */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+main,header,#appView,#menuView,.hero,.panel,.grid,.item{min-width:0;max-width:100%}
+main{width:100%}
+@media(max-width:600px){
+  header{width:100%}
+  main{padding-left:12px;padding-right:12px}
+  .hero{flex-wrap:wrap}
+}
+/* تصميم معلومات الصنف */
+.itembody {
+  background: #f5f8ed !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px !important;
+}
+
+.item h3,
+.item .desc,
+.item .price,
+.item .itemfoot {
+  background: #fff;
+  border: 1px solid #e2e9d5;
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin: 0;
+  width: 100%;
+}
+
+.item h3 {
+  color: #26351d;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.item .desc {
+  color: #68745e;
+  font-size: 13px;
+}
+
+.item .price {
+  color: #527b18;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.item .itemfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Cart visibility fix: keep the cart accessible while browsing the menu */
+@media(max-width:600px){
+  #menuView{padding-bottom:96px}
+  #menuView .cartbar{
+    position:fixed;
+    left:12px;
+    right:12px;
+    bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+    width:auto;
+    max-width:540px;
+    margin:0 auto;
+    z-index:30;
+    box-shadow:0 8px 28px rgba(0,0,0,.28);
+  }
+}
+
+
+/* Product cards: keep all text below the food photo, never over it */
+#menuGrid .item{
+  display:flex !important;
+  flex-direction:column !important;
+  position:relative !important;
+  height:auto !important;
+  min-height:0 !important;
+  background:#fff !important;
+  overflow:hidden !important;
+}
+#menuGrid .item .foodpic{
+  display:block !important;
+  position:relative !important;
+  inset:auto !important;
+  width:100% !important;
+  height:190px !important;
+  min-height:190px !important;
+  flex:0 0 190px !important;
+  overflow:hidden !important;
+  margin:0 !important;
+  border-radius:0 !important;
+}
+#menuGrid .item .foodpic img{
+  display:block !important;
+  position:static !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+}
+#menuGrid .item .itembody{
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:13px !important;
+  background:#f5f8ed !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+}
+#menuGrid .item .itembody h3,
+#menuGrid .item .itembody .desc,
+#menuGrid .item .itembody .price,
+#menuGrid .item .itembody .itemfoot{
+  position:static !important;
+  width:100% !important;
+  margin:0 !important;
+  background:#fff !important;
+  border:1px solid #e2e9d5 !important;
+  border-radius:12px !important;
+  padding:10px 13px !important;
+}
+#menuGrid .item .itembody .itemfoot{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+}
+#menuGrid .item .itembody .price{
+  color:#527b18 !important;
+  font-size:18px !important;
+  font-weight:900 !important;
+}
+@media(max-width:600px){
+  #menuGrid .item .foodpic{
+    height:185px !important;
+    min-height:185px !important;
+    flex-basis:185px !important;
+  }
+}
+
+</style></head>
+<body>
+<header><div class="brand">BIG <b>CHICKEN</b></div><a id="customerServiceWhatsApp" href="https://wa.me/963993844015" target="_blank" rel="noopener noreferrer" aria-label="تواصل مع خدمة العملاء عبر واتساب">💬 خدمة العملاء</a></header>
+<main>
+<section id="appView">
+  <section id="menuView"><div class="hero"><div><h1>أهلاً بك في BIG CHICKEN</h1><p>اختار طلبك… ونحن نهتم بالباقي 🍗</p></div><div class="hero-mark">🍗</div></div><div id="orderSuccessNotice" class="notice success hidden" role="status" style="font-weight:800;text-align:center">✅ تم إرسال طلبك بنجاح!</div><div id="inlineOrderProgress" class="notice success hidden" style="margin:10px 0 16px;text-align:center"></div><div class="toolbar" id="categories"></div><div class="grid" id="menuGrid"></div><div class="cartbar" id="cartBar" role="status" aria-live="polite"><div><b id="cartCount">السلة فارغة</b><div class="muted" id="cartTotal" style="color:#ddd">أضف أصنافاً للطلب</div></div><button class="primary" id="checkoutBtn">إتمام الطلب</button></div><button id="openTrackingBtn" class="secondary" style="display:block;margin:12px auto 0">تتبّع طلب سابق</button></section>
+  <section id="trackingView" class="panel hidden" style="max-width:650px;margin:18px auto"><div class="sectionhead"><h2>تتبّع طلبك</h2><button id="closeTrackingBtn" class="secondary">رجوع</button></div><p class="muted">أدخل رقم الطلب ورقم الهاتف المستخدم عند الطلب لمشاهدة حالته.</p><div class="formgrid"><div><label for="trackOrderNumber">رقم الطلب</label><input id="trackOrderNumber" inputmode="numeric" placeholder="مثلاً 1024"></div><div><label for="trackPhone">رقم الهاتف</label><input id="trackPhone" class="phonebox" inputmode="numeric" maxlength="10" placeholder="09xxxxxxxx"></div></div><button id="trackLookupBtn" class="primary" style="width:100%;margin-top:12px">عرض حالة الطلب</button><div id="trackingResult" class="notice hidden"></div><div id="trackingSteps" class="hidden" style="margin-top:18px"></div></section>
+  <section id="checkoutView" class="panel hidden"><div class="sectionhead"><h2>تأكيد الطلب</h2><button id="backMenuBtn" class="secondary">رجوع</button></div><div id="checkoutItems"></div><h3>بيانات التوصيل والتواصل</h3><div class="formgrid"><div><label for="guestName">الاسم (اختياري)</label><input id="guestName" maxlength="100" placeholder="اسمك"></div><div><label for="guestPhone">رقم الهاتف *</label><input id="guestPhone" class="phonebox" inputmode="numeric" maxlength="10" placeholder="09xxxxxxxx"></div><div><label for="guestArea">المنطقة *</label><input id="guestArea" maxlength="100" placeholder="مثلاً: المزة"></div><div><label for="guestAddress">العنوان بالتفصيل *</label><input id="guestAddress" maxlength="250" placeholder="الشارع، البناء، الطابق، رقم المنزل"></div></div><label for="guestLandmark">أقرب نقطة دلالة (اختياري)</label><input id="guestLandmark" maxlength="160" placeholder="بجانب... / مقابل..."><label>طريقة الاستلام</label><div class="notice" style="margin-top:0">🚚 توصيل إلى العنوان</div><input type="hidden" id="orderType" value="delivery"><div id="tableFields" class="hidden"></div><label for="orderNotes">ملاحظات للطلب (اختياري)</label><textarea id="orderNotes" rows="2" maxlength="500" placeholder="بدون بصل، صوص إضافي..."></textarea><button id="submitOrderBtn" class="primary" style="width:100%;margin-top:14px">تأكيد وإرسال الطلب</button><div id="checkoutMsg" class="notice hidden"></div></section>
+</section>
+</main>
+<a id="customerServiceWhatsApp" href="https://wa.me/963993844015" target="_blank" rel="noopener noreferrer" aria-label="تواصل مع خدمة العملاء عبر واتساب">💬 خدمة العملاء</a>
+<footer>BIG CHICKEN · أهلاً وسهلاً بكم</footer>
+<section id="cashierShell" aria-label="واجهة الكاشير">
+  <button id="cashierExit" type="button">العودة للموقع</button>
+  <iframe id="cashierFrame" title="لوحة كاشير BIG CHICKEN"></iframe>
+</section>
+<script>
+const cashierDocument = "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>BIG CHICKEN | الكاشير</title>\n<script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f5f8ed;color:#243018;font-family:Tahoma,Arial,sans-serif}\nheader{background:#26351d;color:#fff;padding:18px;text-align:center;border-bottom:5px solid #a6ce39}\n.logo{font-size:26px;font-weight:900}.logo span{color:#b7df4b}main{max-width:1100px;margin:auto;padding:18px}\n.panel,.order{background:white;border:1px solid #e8e8e8;border-radius:15px;padding:16px;margin-bottom:14px}\n.login{max-width:420px;margin:35px auto}.login h2{text-align:center}\ninput{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:7px 0 12px;font:inherit}\nbutton{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:bold;cursor:pointer}\n.primary{background:#78a91f;color:#fff;width:100%}.muted{background:#eee}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}\n.tabs button.active{background:#527b18;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}\n.order h3{margin:0 0 8px}.meta{color:#666;font-size:13px;line-height:1.8}.items{border-top:1px solid #eee;margin-top:10px;padding-top:8px;line-height:1.9}\n.total{font-weight:900;color:#638e19;margin:10px 0}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1;min-width:100px}\n.status{display:inline-block;border-radius:20px;padding:5px 10px;background:#f0f5e4;color:#527b18;font-size:12px}\n#message{margin:10px 0;color:#b00020}.empty{text-align:center;color:#777;padding:30px}\n.small{font-size:12px;color:#777}\n.menu-admin-panel{padding:0;overflow:hidden;border:1px solid #dfe8d2;box-shadow:0 12px 34px #26351d0d}\n.menu-admin-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;background:linear-gradient(115deg,#26351d,#405d27);color:#fff}\n.menu-admin-copy{min-width:0}.menu-admin-kicker{display:inline-block;color:#c9e88a;font-size:10px;font-weight:900;letter-spacing:1.4px;margin-bottom:7px}\n.menu-admin-heading h2{margin:0 0 7px;font-size:23px}.menu-admin-heading p{margin:0;color:#e0ebd3;font-size:13px;line-height:1.7}\n.menu-admin-mark{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:18px;background:#ffffff18;border:1px solid #ffffff30;font-size:30px}\n.menu-admin-actions{display:flex;gap:9px;flex-wrap:wrap;padding:16px 20px;background:#fbfcf8;border-bottom:1px solid #e7eddf}\n.menu-admin-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 16px;border-radius:11px}\n.menu-action-primary{background:#78a91f;color:#fff;box-shadow:0 4px 12px #78a91f30}.menu-action-secondary{background:#edf3e3;color:#3b5424;border:1px solid #dce8ca}\n.menu-admin-actions button span{font-size:18px;line-height:1}\n.menu-list-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px 20px 4px}\n.menu-list-heading h3{margin:0 0 5px;color:#26351d;font-size:17px}.menu-list-heading p{margin:0;color:#77816e;font-size:12px;line-height:1.6}\n.menu-list-tag{white-space:nowrap;border-radius:30px;padding:6px 10px;background:#f0f6e4;color:#527b18;font-size:11px;font-weight:800}\n#menuAdminList{padding:0 20px 20px}#categoryEditorHost{padding:0 20px}\n@media(max-width:600px){.menu-admin-heading{padding:18px 16px}.menu-admin-heading h2{font-size:20px}.menu-admin-mark{width:48px;height:48px;flex-basis:48px;font-size:25px}.menu-admin-actions{padding:13px 14px}.menu-admin-actions button{flex:1;padding:10px 8px;font-size:13px}.menu-list-heading{padding:16px 14px 4px}#menuAdminList{padding:0 14px 14px}#categoryEditorHost{padding:0 14px}}\n</style></head>\n<body>\n<header><div class=\"logo\">BIG <span>CHICKEN</span></div><div>لوحة الكاشير وإدارة الطلبات</div></header>\n<main>\n<section id=\"login\" class=\"panel login\">\n<h2>تسجيل دخول الموظفين</h2><p class=\"small\">هذه الشاشة مخصصة للموظفين المضافين إلى حساب المطعم.</p>\n<label>البريد الإلكتروني</label><input id=\"email\" type=\"email\" autocomplete=\"username\" placeholder=\"name@example.com\">\n<label>كلمة المرور</label><input id=\"password\" type=\"password\" autocomplete=\"current-password\" placeholder=\"••••••••\">\n<button id=\"loginBtn\" class=\"primary\">تسجيل الدخول</button><div id=\"loginMsg\"></div>\n</section>\n<section id=\"app\" hidden>\n<div class=\"panel\" style=\"display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap\">\n<div><b>الطلبات الواردة</b><div class=\"small\" id=\"who\"></div></div><div style=\"display:flex;gap:8px;flex-wrap:wrap\"><button class=\"primary\" id=\"enableSoundBtn\" type=\"button\">🔔 تفعيل صوت التنبيه</button><button class=\"muted\" id=\"logout\">تسجيل الخروج</button></div>\n</div>\n<div class=\"tabs\" id=\"tabs\">\n<button data-status=\"awaiting_acceptance\" class=\"active\">بانتظار القبول</button><button data-status=\"preparing\">جاري التحضير</button><button data-status=\"out_for_delivery\">جاري التوصيل</button><button data-status=\"delivered\">تم الاستلام</button><button data-status=\"cancelled\">ملغاة</button><button data-status=\"all\">الكل</button>\n</div>\n<div class=\"tabs\"><button id=\"showOrdersBtn\" class=\"active\">📦 الطلبات</button><button id=\"showMenuBtn\">🍔 إدارة الأصناف والأسعار</button></div>\n<div id=\"ordersPane\"><div id=\"orders\" class=\"grid\"><div class=\"empty\">جاري تحميل الطلبات...</div></div></div>\n<section id=\"menuPane\" hidden><div class=\"panel menu-admin-panel\"><div class=\"menu-admin-heading\"><div class=\"menu-admin-copy\"><span class=\"menu-admin-kicker\">BIG CHICKEN · MENU CONTROL</span><h2>إدارة قائمة الطعام</h2><p>تحكّم بالأصناف والأقسام والأسعار، وحدّث المنيو المعروض للزبائن بسهولة.</p></div><div class=\"menu-admin-mark\" aria-hidden=\"true\">🍔</div></div><div class=\"menu-admin-actions\"><button id=\"addMenuItemBtn\" class=\"menu-action-primary\" type=\"button\"><span>＋</span> إضافة صنف جديد</button><button id=\"addMenuCategoryBtn\" class=\"menu-action-secondary\" type=\"button\"><span>▦</span> إضافة قسم</button></div><div id=\"categoryEditorHost\"></div><div class=\"menu-list-heading\"><div><h3>أصناف المنيو</h3><p>يمكنك تعديل بيانات أي صنف أو إخفاؤه عن الزبائن.</p></div><span class=\"menu-list-tag\">إدارة الأصناف</span></div><div id=\"menuAdminList\" class=\"grid\" style=\"margin-top:12px\"></div></div></section>\n<div id=\"message\"></div>\n</section>\n</main>\n<script>\nconst SUPABASE_URL=\"https://sbbsskehpkqdnngzplgn.supabase.co\";\nconst SUPABASE_KEY=\"sb_publishable_6dKhjuq27JQRrhYIkr1ZEg_v1R8DpSE\";\nconst db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'big-chicken-cashier-auth'}});\nlet currentStatus=\"awaiting_acceptance\",orders=[],channel=null,lastSeenOrderIds=new Set(),audioCtx=null,alarmTimer=null,currentStaffRole=\"cashier\";\nconst $=id=>document.getElementById(id);\nfunction enableOrderSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}}\nfunction ringNewOrder(){if(!audioCtx)return;try{const now=audioCtx.currentTime;[0,0.22,0.44].forEach((offset,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=i===1?1046:880;gain.gain.setValueAtTime(0.0001,now+offset);gain.gain.exponentialRampToValueAtTime(0.22,now+offset+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,now+offset+0.18);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now+offset);osc.stop(now+offset+0.2)})}catch(e){}}\nfunction syncAlarm(){const pending=orders.some(o=>['new','awaiting_acceptance'].includes(o.status));if(pending&&audioCtx&&audioCtx.state==='running'&&!alarmTimer){ringNewOrder();alarmTimer=setInterval(()=>{if(!orders.some(o=>['new','awaiting_acceptance'].includes(o.status))){clearInterval(alarmTimer);alarmTimer=null;return}ringNewOrder()},1800)}else if(!pending&&alarmTimer){clearInterval(alarmTimer);alarmTimer=null}}\nconst money=n=>new Intl.NumberFormat(\"ar-SY\").format(Number(n))+\" ل.س\";\nconst labels={awaiting_acceptance:\"بانتظار القبول\",new:\"بانتظار القبول\",preparing:\"جاري التحضير\",out_for_delivery:\"جاري التوصيل\",ready:\"جاهز\",delivered:\"تم الاستلام\",cancelled:\"ملغى\"};\nasync function sessionCheck(){const {data}=await db.auth.getSession();if(data.session)await enterApp(data.session.user);else{$(\"login\").hidden=false;$(\"app\").hidden=true}}\nasync function login(){\n enableOrderSound();\n $(\"loginMsg\").textContent=\"\";\n const {data,error}=await db.auth.signInWithPassword({email:$(\"email\").value.trim(),password:$(\"password\").value});\n if(error){$(\"loginMsg\").textContent=\"تعذر تسجيل الدخول. تحقق من البيانات وصلاحية حساب الموظف.\";return}\n await enterApp(data.user);\n}\nasync function enterApp(user){\n const {data:staff,error}=await db.from(\"staff_members\").select(\"display_name,role,is_active\").eq(\"user_id\",user.id).maybeSingle();\n if(error||!staff||!staff.is_active){await db.auth.signOut();$(\"loginMsg\").textContent=\"هذا الحساب غير مضاف كموظف فعّال في BIG CHICKEN.\";return}\n currentStaffRole=staff.role;$(\"login\").hidden=true;$(\"app\").hidden=false;$(\"who\").textContent=staff.display_name+\" · \"+staff.role;\n await loadOrders();\n lastSeenOrderIds=new Set(orders.map(o=>String(o.id)));\n if(channel)db.removeChannel(channel);\n channel=db.channel(\"cashier-live-orders\").on(\"postgres_changes\",{event:\"INSERT\",schema:\"public\",table:\"orders\"},payload=>{const id=String(payload.new?.id||'');if(id&&!lastSeenOrderIds.has(id)){lastSeenOrderIds.add(id);ringNewOrder()}loadOrders()}).on(\"postgres_changes\",{event:\"UPDATE\",schema:\"public\",table:\"orders\"},()=>loadOrders()).subscribe();\n}\nasync function loadOrders(){\n const {data,error}=await db.from(\"orders\").select(\"id,order_number,status,order_type,notes,total,created_at,table_id,customer_name,customer_phone,delivery_area,delivery_address,delivery_landmark,dining_tables(table_number),order_items(item_name_ar,quantity,unit_price,line_total)\").order(\"created_at\",{ascending:false}).limit(100);\n if(error){$(\"orders\").innerHTML='<div class=\"empty\">تعذر تحميل الطلبات. تأكد من صلاحيات الموظف.</div>';return}\n orders=data||[];renderOrders();syncAlarm();\n}\nfunction renderOrders(){\n const host=$(\"orders\");host.innerHTML=\"\";\n const shown=orders.filter(o=>currentStatus===\"all\"?![\"delivered\",\"cancelled\"].includes(o.status):(currentStatus===\"awaiting_acceptance\"?[\"new\",\"awaiting_acceptance\"].includes(o.status):o.status===currentStatus));\n if(!shown.length){host.innerHTML='<div class=\"empty\">لا توجد طلبات في هذا القسم.</div>';return}\n shown.forEach(o=>{\n const card=document.createElement(\"article\");card.className=\"order\";\n const h=document.createElement(\"h3\");h.textContent=\"طلب #\"+o.order_number;\n const badge=document.createElement(\"span\");badge.className=\"status\";badge.textContent=labels[o.status]||o.status;\n const meta=document.createElement(\"div\");meta.className=\"meta\";\n const table=o.dining_tables?.table_number;\n const typeLabel=o.order_type===\"dine_in\"?\"داخل المطعم · طاولة \"+(table??\"—\"):o.order_type===\"delivery\"?\"توصيل\":\"استلام من المطعم\";\n meta.textContent=typeLabel+\" · \"+new Date(o.created_at).toLocaleString(\"ar\")+(o.customer_name?\" · \"+o.customer_name:\"\")+(o.customer_phone?\" · \"+o.customer_phone:\"\");\n const list=document.createElement(\"div\");list.className=\"items\";\n (o.order_items||[]).forEach(it=>{const line=document.createElement(\"div\");line.textContent=it.item_name_ar+\" × \"+it.quantity+\" — \"+money(it.line_total??it.unit_price*it.quantity);list.appendChild(line)});\n const total=document.createElement(\"div\");total.className=\"total\";total.textContent=\"المجموع: \"+money(o.total);\n const note=document.createElement(\"div\");note.className=\"meta\";\n const deliveryText=o.order_type===\"delivery\"?[o.delivery_area,o.delivery_address,o.delivery_landmark].filter(Boolean).join(\"، \"):\"\";\n note.textContent=(deliveryText?\"عنوان التوصيل: \"+deliveryText+\" · \":\"\")+(o.notes?\"ملاحظة: \"+o.notes:\"\");\n const actions=document.createElement(\"div\");actions.className=\"actions\";\n const next=({new:[\"preparing\",\"قبول الطلب وبدء التحضير\"],awaiting_acceptance:[\"preparing\",\"قبول الطلب وبدء التحضير\"],preparing:[\"out_for_delivery\",\"إرسال للتوصيل\"],out_for_delivery:[\"delivered\",\"تأكيد الاستلام\"],ready:[\"delivered\",\"تأكيد الاستلام\"]})[o.status];\n if(next){const b=document.createElement(\"button\");b.className=\"primary\";b.textContent=next[1];b.onclick=()=>changeStatus(o.id,next[0]);actions.appendChild(b)}\n if(![\"delivered\",\"cancelled\"].includes(o.status)){const b=document.createElement(\"button\");b.className=\"muted\";b.textContent=\"إلغاء الطلب\";b.onclick=()=>changeStatus(o.id,\"cancelled\");actions.appendChild(b)}\n card.append(h,badge,meta,list,total,note,actions);host.appendChild(card);\n });\n}\nlet menuCategories=[];\nasync function loadMenuAdmin(){\n const host=$(\"menuAdminList\");\n host.innerHTML=\"جاري تحميل الأصناف...\";\n const [itemsRes,catsRes]=await Promise.all([\n  db.from(\"menu_items\").select(\"id,name_ar,description_ar,price,image_url,is_available,category_id\").order(\"sort_order\",{ascending:true}),\n  db.from(\"menu_categories\").select(\"id,name_ar\").order(\"name_ar\",{ascending:true})\n ]);\n if(itemsRes.error){host.textContent=\"تعذر تحميل الأصناف: \"+itemsRes.error.message;return}\n menuCategories=catsRes.data||[];\n host.innerHTML=\"\";\n (itemsRes.data||[]).forEach(item=>{\n  const card=document.createElement(\"div\");card.className=\"order\";\n  const title=document.createElement(\"b\");title.textContent=item.name_ar||\"صنف بدون اسم\";\n  const category=document.createElement(\"div\");category.className=\"small\";category.textContent=(menuCategories.find(c=>String(c.id)===String(item.category_id))||{}).name_ar||\"بدون قسم\";\n  const state=document.createElement(\"div\");state.className=\"small\";state.textContent=item.is_available===false?\"مخفي عن الزبائن\":\"ظاهر للزبائن\";\n  const edit=document.createElement(\"button\");edit.className=\"primary\";edit.textContent=\"تعديل\";edit.onclick=()=>openMenuEditor(item);\n  card.append(title,category,state,edit);host.appendChild(card);\n });\n}\nfunction openCategoryEditor(){\n if(currentStaffRole!==\"admin\"){$(\"message\").textContent=\"إضافة الأقسام متاحة لحساب المدير فقط.\";return}\n const host=$(\"categoryEditorHost\");\n host.innerHTML='<div class=\"panel\" style=\"margin-top:12px\"><h3>إضافة قسم جديد</h3><label>اسم القسم</label><input id=\"newCategoryName\" maxlength=\"100\" placeholder=\"مثلاً: البرغر\"><button id=\"saveNewCategory\" class=\"primary\" type=\"button\">حفظ القسم</button> <button id=\"cancelNewCategory\" class=\"muted\" type=\"button\">إلغاء</button><div id=\"categoryMsg\" class=\"small\"></div></div>';\n $(\"cancelNewCategory\").onclick=()=>host.innerHTML=\"\";\n $(\"saveNewCategory\").onclick=async()=>{\n  const name=$(\"newCategoryName\").value.trim();\n  if(!name){$(\"categoryMsg\").textContent=\"اكتب اسم القسم أولاً.\";return}\n  $(\"saveNewCategory\").disabled=true;\n  const {error}=await db.from(\"menu_categories\").insert({name_ar:name});\n  if(error){$(\"categoryMsg\").textContent=\"تعذرت إضافة القسم: \"+error.message;$(\"saveNewCategory\").disabled=false;return}\n  host.innerHTML=\"\";await loadMenuAdmin();$(\"message\").textContent=\"تمت إضافة القسم.\";\n };\n}\nfunction menuEditorMarkup(title, includeCategory){\n return '<h3>'+title+'</h3><label>اسم الصنف</label><input id=\"editName\" maxlength=\"120\"><label>الوصف</label><input id=\"editDesc\" maxlength=\"300\"><label>السعر</label><input id=\"editPrice\" type=\"number\" min=\"0\" step=\"1\">'+\n '<label>القسم</label><select id=\"editCategory\"></select>'+\n '<label>ارفع صورة من جهازك</label><input id=\"editImageFile\" type=\"file\" accept=\"image/jpeg,image/png,image/webp\"><img id=\"editImagePreview\" alt=\"معاينة الصورة\" style=\"display:none;width:140px;height:110px;object-fit:cover;border-radius:12px;margin:8px 0\"><div class=\"small\">JPG أو PNG أو WEBP — الحد الأقصى 5MB</div><label>أو رابط صورة</label><input id=\"editImage\" type=\"url\" placeholder=\"https://...\"><label><input id=\"editAvailable\" type=\"checkbox\" style=\"width:auto\" checked> متاح للزبائن</label><button id=\"saveMenuItem\" class=\"primary\">حفظ</button> <button id=\"cancelMenuEdit\" class=\"muted\">إلغاء</button><div id=\"menuEditMsg\" class=\"small\"></div>';\n}\nfunction fillCategorySelect(selected){\n const select=$(\"editCategory\");if(!select)return;\n select.innerHTML=\"\";\n menuCategories.forEach(cat=>{const opt=document.createElement(\"option\");opt.value=cat.id;opt.textContent=cat.name_ar;select.appendChild(opt)});\n if(selected)select.value=selected;\n}\nfunction wireImagePreview(){\n let selectedImage=null;\n $(\"editImageFile\").onchange=()=>{\n  selectedImage=$(\"editImageFile\").files?.[0]||null;\n  const preview=$(\"editImagePreview\");\n  if(selectedImage){preview.src=URL.createObjectURL(selectedImage);preview.style.display=\"block\";$(\"editImage\").value=\"\"}\n  else{preview.style.display=\"none\";preview.removeAttribute(\"src\")}\n };\n return ()=>selectedImage;\n}\nasync function uploadMenuImage(file,itemId){\n if(!file)return null;\n if(![\"image/jpeg\",\"image/png\",\"image/webp\"].includes(file.type)||file.size>5*1024*1024)throw new Error(\"اختر صورة JPG أو PNG أو WEBP بحجم لا يتجاوز 5MB.\");\n const ext=file.type===\"image/png\"?\"png\":file.type===\"image/webp\"?\"webp\":\"jpg\";\n const path=itemId+\"/\"+Date.now()+\".\"+ext;\n const {error}=await db.storage.from(\"menu-images\").upload(path,file,{upsert:true,contentType:file.type,cacheControl:\"3600\"});\n if(error)throw error;\n return db.storage.from(\"menu-images\").getPublicUrl(path).data.publicUrl;\n}\nfunction openNewMenuEditor(){\n if(currentStaffRole!==\"admin\"){$(\"message\").textContent=\"إضافة الأصناف متاحة لحساب المدير فقط.\";return}\n const old=$(\"menuEditor\");if(old)old.remove();\n const box=document.createElement(\"div\");box.id=\"menuEditor\";box.className=\"panel\";\n box.innerHTML=menuEditorMarkup(\"إضافة صنف جديد\",true);\n $(\"menuPane\").prepend(box);fillCategorySelect(null);\n $(\"editName\").value=\"\";$(\"editDesc\").value=\"\";$(\"editPrice\").value=\"\";$(\"editImage\").value=\"\";$(\"editAvailable\").checked=true;\n const getImage=wireImagePreview();\n $(\"cancelMenuEdit\").onclick=()=>box.remove();\n $(\"saveMenuItem\").onclick=async()=>{\n  const name=$(\"editName\").value.trim(),price=Number($(\"editPrice\").value),categoryId=$(\"editCategory\").value;\n  if(!name||$(\"editPrice\").value===\"\"||!Number.isFinite(price)||price<0){$(\"menuEditMsg\").textContent=\"أدخل اسم الصنف وسعراً صحيحاً.\";return}\n  if(!categoryId){$(\"menuEditMsg\").textContent=\"أضف قسماً للمنيو أولاً أو اختر قسماً موجوداً.\";return}\n  $(\"saveMenuItem\").disabled=true;\n  try{\n   $(\"menuEditMsg\").textContent=\"جاري إضافة الصنف...\";\n   const {data,error}=await db.from(\"menu_items\").insert({name_ar:name,description_ar:$(\"editDesc\").value.trim(),price,image_url:$(\"editImage\").value.trim()||null,is_available:$(\"editAvailable\").checked,category_id:categoryId}).select(\"id\").single();\n   if(error)throw error;\n   const file=getImage();\n   if(file){const imageUrl=await uploadMenuImage(file,data.id);const {error:updateError}=await db.from(\"menu_items\").update({image_url:imageUrl}).eq(\"id\",data.id);if(updateError)throw updateError}\n   box.remove();await loadMenuAdmin();$(\"message\").textContent=\"تمت إضافة الصنف بنجاح.\";\n  }catch(e){$(\"menuEditMsg\").textContent=\"تعذرت الإضافة: \"+(e.message||e);$(\"saveMenuItem\").disabled=false}\n };\n}\nfunction openMenuEditor(item){\n if(currentStaffRole!==\"admin\"){$(\"message\").textContent=\"تعديل المنيو متاح لحساب المدير فقط.\";return}\n const old=$(\"menuEditor\");if(old)old.remove();\n const box=document.createElement(\"div\");box.id=\"menuEditor\";box.className=\"panel\";\n box.innerHTML=menuEditorMarkup(\"تعديل الصنف\",false)+' <button id=\"hideMenuItem\" class=\"muted\" type=\"button\">حذف من المنيو</button>';\n $(\"menuPane\").prepend(box);\n $(\"editName\").value=item.name_ar||\"\";$(\"editDesc\").value=item.description_ar||\"\";$(\"editPrice\").value=item.price??0;$(\"editImage\").value=item.image_url||\"\";$(\"editAvailable\").checked=item.is_available!==false;fillCategorySelect(item.category_id);\n const getImage=wireImagePreview();\n $(\"cancelMenuEdit\").onclick=()=>box.remove();\n $(\"hideMenuItem\").onclick=async()=>{\n  if(!confirm(\"سيتم إخفاء الصنف من قائمة الزبائن مع الاحتفاظ به في سجل الطلبات. متابعة؟\"))return;\n  $(\"hideMenuItem\").disabled=true;\n  const {error}=await db.from(\"menu_items\").update({is_available:false}).eq(\"id\",item.id);\n  if(error){$(\"menuEditMsg\").textContent=\"تعذر حذف الصنف: \"+error.message;$(\"hideMenuItem\").disabled=false;return}\n  box.remove();await loadMenuAdmin();$(\"message\").textContent=\"تم إخفاء الصنف من المنيو.\";\n };\n $(\"saveMenuItem\").onclick=async()=>{\n  const price=Number($(\"editPrice\").value);\n  if(!$(\"editName\").value.trim()||$(\"editPrice\").value===\"\"||!Number.isFinite(price)||price<0){$(\"menuEditMsg\").textContent=\"أدخل اسماً وسعراً صحيحاً.\";return}\n  $(\"saveMenuItem\").disabled=true;\n  try{\n   let imageUrl=$(\"editImage\").value.trim()||item.image_url||null;\n   const file=getImage();if(file)imageUrl=await uploadMenuImage(file,item.id);\n   const {error}=await db.from(\"menu_items\").update({name_ar:$(\"editName\").value.trim(),description_ar:$(\"editDesc\").value.trim(),price,image_url:imageUrl,is_available:$(\"editAvailable\").checked,category_id:$(\"editCategory\").value||null}).eq(\"id\",item.id);\n   if(error)throw error;\n   box.remove();await loadMenuAdmin();$(\"message\").textContent=\"تم حفظ تعديلات الصنف.\";\n  }catch(e){$(\"menuEditMsg\").textContent=\"تعذر الحفظ: \"+(e.message||e);$(\"saveMenuItem\").disabled=false}\n };\n}\n$('showOrdersBtn').onclick=()=>{$('ordersPane').hidden=false;$('menuPane').hidden=true;$('showOrdersBtn').classList.add('active');$('showMenuBtn').classList.remove('active')};$('showMenuBtn').onclick=()=>{$('ordersPane').hidden=true;$('menuPane').hidden=false;$('showMenuBtn').classList.add('active');$('showOrdersBtn').classList.remove('active');loadMenuAdmin()};\n$('addMenuItemBtn').onclick=openNewMenuEditor;$('addMenuCategoryBtn').onclick=openCategoryEditor;\nasync function changeStatus(id,status){\n const {error}=await db.from(\"orders\").update({status}).eq(\"id\",id);\n if(error){$(\"message\").textContent=\"لم يتم تحديث الطلب: \"+error.message;return}\n $(\"message\").textContent=\"تم تحديث حالة الطلب.\";await loadOrders();\n}\n$(\"loginBtn\").onclick=login;$(\"enableSoundBtn\").onclick=()=>{enableOrderSound();ringNewOrder();$(\"enableSoundBtn\").textContent=\"✅ صوت التنبيه مفعّل\";syncAlarm()};$(\"password\").addEventListener(\"keydown\",e=>{if(e.key===\"Enter\")login()});\n$(\"logout\").onclick=async()=>{if(channel)await db.removeChannel(channel);await db.auth.signOut();$(\"app\").hidden=true;$(\"login\").hidden=false};\ndocument.querySelectorAll(\"#tabs button\").forEach(b=>b.onclick=()=>{currentStatus=b.dataset.status;document.querySelectorAll(\"#tabs button\").forEach(x=>x.classList.toggle(\"active\",x===b));renderOrders()});\nsessionCheck();\n<\/script>\n</body></html>";
+const cashierShell = document.getElementById('cashierShell');
+const cashierFrame = document.getElementById('cashierFrame');
+let brandTapCount = 0, brandTapTimer = null;
+const brandElement = document.querySelector('header .brand');
+const tapHint = document.createElement('span');
+tapHint.id = 'cashierTapHint';
+tapHint.textContent = '';
+tapHint.style.cssText = 'display:inline-block;margin-inline-start:9px;font-size:11px;font-weight:600;color:#d9f39a;vertical-align:middle';
+brandElement.appendChild(tapHint);
+brandElement.style.cursor = 'pointer';
+brandElement.setAttribute('role','button');
+brandElement.setAttribute('tabindex','0');
+brandElement.setAttribute('aria-label','فتح واجهة الموظفين');
+function openCashierIfReady() {
+  brandTapCount++;
+  clearTimeout(brandTapTimer);
+  // Give mobile users enough time to complete the 10 taps.
+  brandTapTimer = setTimeout(() => { brandTapCount = 0; tapHint.textContent = ''; }, 15000);
+  tapHint.textContent = `(${brandTapCount}/10)`;
+  if (brandTapCount >= 10) {
+    brandTapCount = 0;
+    tapHint.textContent = '';
+    clearTimeout(brandTapTimer);
+    cashierFrame.srcdoc = cashierDocument;
+    cashierShell.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+brandElement.addEventListener('click', openCashierIfReady);
+brandElement.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCashierIfReady(); }
+});
+document.getElementById('cashierExit').addEventListener('click', () => {
+  cashierShell.classList.remove('open');
+  document.body.style.overflow = '';
+  cashierFrame.srcdoc = '';
+});
+</script>
+<script>
+const SUPABASE_URL="https://sbbsskehpkqdnngzplgn.supabase.co";
+const SUPABASE_KEY="sb_publishable_6dKhjuq27JQRrhYIkr1ZEg_v1R8DpSE";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('ar-SY').format(Number(n||0))+' ل.س';
+let menu=[],cart={},category='الكل';
+function msg(id,text,ok=false){const el=$(id);el.textContent=text;el.classList.remove('hidden','success');if(ok)el.classList.add('success')}
+function hideMsg(id){$(id).classList.add('hidden')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadMenu(){const {data,error}=await db.from('menu_items').select('id,name_ar,name_en,description_ar,price,image_url,sort_order,menu_categories(name_ar)').eq('is_available',true).order('sort_order',{ascending:true});if(error){$('menuGrid').innerHTML='<div class="empty">تعذر تحميل المنيو: '+esc(error.message)+'</div>';return}menu=data||[];renderMenu()}
+function renderMenu(){const cats=['الكل',...new Set(menu.map(x=>x.menu_categories?.name_ar||'أصناف أخرى'))];$('categories').innerHTML=cats.map(c=>`<button class="${category===c?'active':''}" onclick="category='${esc(c)}';renderMenu()">${esc(c)}</button>`).join('');const items=menu.filter(x=>category==='الكل'||(x.menu_categories?.name_ar||'أصناف أخرى')===category);$('menuGrid').innerHTML=items.map(x=>`<article class="item"><div class="foodpic">${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.name_ar)}">`:'🍽️'}</div><div class="itembody"><h3>${esc(x.name_ar)}</h3><div class="desc">${esc(x.description_ar||'')}</div><div class="price">${money(x.price)}</div><div class="itemfoot"><span class="muted">${esc(x.menu_categories?.name_ar||'')}</span><button class="primary" type="button" data-add-cart="${esc(x.id)}">＋ أضف</button></div></div></article>`).join('')||'<div class="empty">لا توجد أصناف متاحة حالياً.</div>';updateCart()}
+function addCart(id){cart[id]=(cart[id]||0)+1;updateCart();if(!$('checkoutView').classList.contains('hidden'))renderCheckoutItems()}
+$('menuGrid').addEventListener('click',event=>{const button=event.target.closest('[data-add-cart]');if(!button)return;addCart(button.dataset.addCart);button.textContent='✓ تمت الإضافة';button.disabled=true;setTimeout(()=>{button.textContent='＋ أضف';button.disabled=false},650)});
+function changeCartQuantity(id,delta){if(!cart[id])return;cart[id]+=delta;if(cart[id]<=0)delete cart[id];updateCart();renderCheckoutItems();if(!Object.values(cart).some(Boolean)){msg('checkoutMsg','السلة أصبحت فارغة. ارجع إلى المنيو واختر أصنافاً.');}}
+function removeCartItem(id){delete cart[id];updateCart();renderCheckoutItems();if(!Object.values(cart).some(Boolean))msg('checkoutMsg','السلة أصبحت فارغة. ارجع إلى المنيو واختر أصنافاً.');}
+function updateCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0),total=menu.reduce((s,x)=>s+(cart[x.id]||0)*Number(x.price||0),0);$('cartCount').textContent=count?count+' أصناف في السلة':'السلة فارغة';$('cartTotal').textContent=count?'المجموع: '+money(total):'أضف أصنافاً للطلب'}
+function renderCheckoutItems(){const selected=menu.filter(x=>cart[x.id]);$('checkoutItems').innerHTML=selected.length?selected.map(x=>`<div class="rowline" data-cart-item="${esc(x.id)}"><div class="cart-line-info"><b>${esc(x.name_ar)}</b><div class="cart-line-price">${money(x.price*cart[x.id])}</div></div><div class="cart-controls"><button type="button" data-cart-action="minus" data-id="${esc(x.id)}" aria-label="إنقاص قطعة">−</button><b>${cart[x.id]}</b><button type="button" data-cart-action="plus" data-id="${esc(x.id)}" aria-label="زيادة قطعة">+</button><button type="button" class="remove-item" data-cart-action="remove" data-id="${esc(x.id)}">إزالة</button></div></div>`).join('')+'<div class="rowline"><b>المجموع الكلي</b><b>'+money(selected.reduce((sum,x)=>sum+Number(x.price||0)*cart[x.id],0))+'</b></div>':'<div class="empty">السلة فارغة. ارجع إلى المنيو لإضافة أصناف.</div>'}
+function openCheckout(){if(!Object.values(cart).some(Boolean)){alert('السلة فارغة. أضف صنفاً أولاً.');return}renderCheckoutItems();$('checkoutView').classList.remove('hidden');$('menuView').classList.add('hidden');updateOrderFields()}
+$('checkoutItems').addEventListener('click',event=>{const button=event.target.closest('[data-cart-action]');if(!button)return;const id=button.dataset.id;switch(button.dataset.cartAction){case 'plus':changeCartQuantity(id,1);break;case 'minus':changeCartQuantity(id,-1);break;case 'remove':removeCartItem(id);break;}});
+function updateOrderFields(){$('tableFields').classList.toggle('hidden',$('orderType').value!=='dine_in')}
+function renderInlineOrderProgress(row){const steps=[['awaiting_acceptance','بانتظار القبول'],['preparing','جاري التحضير'],['out_for_delivery','جاري التوصيل'],['delivered','تم الاستلام']];const aliases={new:'awaiting_acceptance',ready:'out_for_delivery'};const state=aliases[row?.status]||row?.status||'awaiting_acceptance';const idx=steps.findIndex(x=>x[0]===state);const host=$('inlineOrderProgress');if(state==='cancelled'){host.innerHTML='<b>❌ تم إلغاء الطلب</b>';host.classList.remove('hidden');return}host.innerHTML=`<div style="font-weight:800;margin-bottom:10px">متابعة الطلب #${row?.order_number||$('trackOrderNumber').value}</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px">${steps.map((x,i)=>`<div style="min-width:0;text-align:center;color:${i<=idx?'#527b18':'#8b9382'}"><div style="height:6px;border-radius:9px;background:${i<=idx?'#8fba35':'#dfe6d4'};margin-bottom:7px"></div><div style="font-size:clamp(10px,2.5vw,12px);font-weight:${i===idx?900:600};line-height:1.4">${x[1]}</div></div>`).join('')}</div><div style="font-size:12px;margin-top:9px">الحالة الحالية: <b>${steps[idx]?.[1]||'بانتظار القبول'}</b></div>`;host.classList.remove('hidden')}
+async function submitOrder(){hideMsg('checkoutMsg');const phone=$('guestPhone').value.replace(/\D/g,'');const name=$('guestName').value.trim()||'زبون الموقع';const area=$('guestArea').value.trim();const address=$('guestAddress').value.trim();const landmark=$('guestLandmark').value.trim();const order_type=$('orderType').value;const table_number=order_type==='dine_in'?Number($('tableNumber').value)||null:null;const items=menu.filter(x=>cart[x.id]).map(x=>({menu_item_id:x.id,quantity:cart[x.id]}));if(!/^09[0-9]{8}$/.test(phone)){msg('checkoutMsg','أدخل رقم هاتف سوري صحيح يبدأ بـ 09 ويتكون من 10 أرقام.');return}if(!area||!address){msg('checkoutMsg','المنطقة والعنوان بالتفصيل مطلوبان قبل إرسال الطلب.');return}if(order_type==='dine_in'&&!table_number){msg('checkoutMsg','أدخل رقم الطاولة.');return}$('submitOrderBtn').disabled=true;try{const {data,error}=await db.rpc('place_guest_order',{p_customer_name:name,p_customer_phone:'+963'+phone.slice(1),p_delivery_area:area,p_delivery_address:address,p_delivery_landmark:landmark||null,p_order_type:order_type,p_items:items,p_table_number:table_number,p_customer_note:$('orderNotes').value.trim()||null});if(error)throw error;const result=Array.isArray(data)?data[0]:data;cart={};$('orderNotes').value='';updateCart();$('trackOrderNumber').value=result.order_number;$('trackPhone').value=$('guestPhone').value;$('checkoutView').classList.add('hidden');$('trackingView').classList.add('hidden');$('menuView').classList.remove('hidden');$('orderSuccessNotice').textContent=`✅ تم إرسال طلبك بنجاح! رقم طلبك #${result.order_number} — يمكنك تتبعه من زر تتبّع طلب سابق.`;$('orderSuccessNotice').classList.remove('hidden');renderInlineOrderProgress({order_number:result.order_number,status:'awaiting_acceptance'});lookupTracking(true);if(trackingTimer)clearInterval(trackingTimer);trackingTimer=setInterval(()=>lookupTracking(true),12000);window.scrollTo({top:0,behavior:'smooth'});}catch(e){msg('checkoutMsg','لم نتمكن من تسجيل الطلب: '+e.message+' — قد تحتاج قاعدة البيانات لتحديث صلاحية الطلبات بدون حساب.')}finally{$('submitOrderBtn').disabled=false}}
+let trackedOrder=null,trackingTimer=null;
+function hideOrderViews(){['menuView','checkoutView','trackingView'].forEach(id=>$(id).classList.add('hidden'))}
+function showTracking(){hideOrderViews();$('trackingView').classList.remove('hidden');if($('guestPhone').value)$('trackPhone').value=$('guestPhone').value||'';$('trackingResult').classList.add('hidden');}
+function renderTracking(row){const steps=[['awaiting_acceptance','بانتظار القبول'],['preparing','جاري التحضير'],['out_for_delivery','جاري التوصيل'],['delivered','تم الاستلام']];const aliases={new:'awaiting_acceptance',ready:'out_for_delivery'};const state=aliases[row.status]||row.status;const idx=steps.findIndex(x=>x[0]===state);$('trackingResult').classList.add('hidden');$('trackingSteps').classList.remove('hidden');$('trackingSteps').innerHTML=`<div style="font-weight:800;margin-bottom:12px">الطلب #${row.order_number} · ${row.order_type==='delivery'?'توصيل':row.order_type==='takeaway'?'استلام':'داخل المطعم'}</div><div style="display:grid;gap:9px">${steps.map((x,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:${i<=idx?'#f0f7df':'#fff'};color:${i<=idx?'#527b18':'#88917e'}"><span style="font-size:20px">${i<idx?'✓':i===idx?'●':'○'}</span><b>${x[1]}</b>${i===idx?'<span class="small">الحالة الحالية</span>':''}</div>`).join('')}</div>${state==='cancelled'?'<div class="notice">تم إلغاء الطلب. يرجى التواصل مع المطعم.</div>':''}<p class="small">يتم تحديث الحالة تلقائياً كل 12 ثانية أثناء بقاء الصفحة مفتوحة.</p>`}
+async function lookupTracking(silent=false){const no=$('trackOrderNumber').value.trim(),phone=$('trackPhone').value.replace(/\D/g,'');if(!/^\d+$/.test(no)||!/^09[0-9]{8}$/.test(phone)){if(!silent)msg('trackingResult','أدخل رقم الطلب ورقم هاتف سوري صحيح.');return}try{const {data,error}=await db.rpc('get_guest_order_tracking',{p_order_number:Number(no),p_customer_phone:'+963'+phone.slice(1)});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row){if(!silent)msg('trackingResult','لم نعثر على طلب مطابق. تأكد من رقم الطلب والهاتف.');return}trackedOrder=row;renderTracking(row);if(!$('inlineOrderProgress').classList.contains('hidden')&&String($('trackOrderNumber').value)===String(row.order_number))renderInlineOrderProgress(row)}catch(e){if(!silent)msg('trackingResult','تعذر جلب حالة الطلب: '+e.message)}}
+$('openTrackingBtn').onclick=showTracking;$('closeTrackingBtn').onclick=()=>{if(trackingTimer)clearInterval(trackingTimer);hideOrderViews();$('menuView').classList.remove('hidden')};$('trackLookupBtn').onclick=()=>{lookupTracking();if(trackingTimer)clearInterval(trackingTimer);trackingTimer=setInterval(()=>lookupTracking(true),12000)};
+$('checkoutBtn').onclick=openCheckout;$('backMenuBtn').onclick=()=>{$('checkoutView').classList.add('hidden');$('menuView').classList.remove('hidden')};$('submitOrderBtn').onclick=submitOrder;
+loadMenu();
+</script>
+
+</body></html>
